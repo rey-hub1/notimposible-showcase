@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>notimposible — riset 10 menit, jelaskan 2 menit</title>
+  <meta name="description" content="Ambil topik acak, riset sendiri 10 menit tanpa AI, lalu buktikan paham dengan merekam penjelasanmu 1 sampai 2 menit.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141317'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23FF6247' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#" data-nav="home">notimposible<span class="brand-accent">.</span></a>
+    <nav class="topnav">
+      <button class="navlink" data-nav="home"><i class="ph ph-house"></i><span class="navlabel">Beranda</span></button>
+      <button class="navlink" data-nav="history"><i class="ph ph-clock-counter-clockwise"></i><span class="navlabel">Riwayat</span><span class="navcount" id="nav-count" hidden></span></button>
+    </nav>
+  </header>
+
+  <main class="app">
+
+    <!-- ============ BERANDA ============ -->
+    <section class="screen" id="screen-home">
+      <div class="hero">
+        <h1 class="hero-title">Baca <em>10 menit</em>.<br>Jelaskan <em>2 menit</em>.</h1>
+        <p class="hero-sub">Ambil satu topik acak, riset sendiri tanpa AI, lalu buktikan paham dengan merekam penjelasanmu sendiri.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="btn-random-all"><i class="ph ph-shuffle"></i>Ambil Topik Acak</button>
+          <span class="hero-stat" id="hero-stat" hidden></span>
+        </div>
+        <ol class="steps">
+          <li><span class="step-num">01</span><span class="step-name">Ambil topik</span><span class="step-desc" id="step-desc-topics"></span></li>
+          <li><span class="step-num">02</span><span class="step-name">Riset 10 menit</span><span class="step-desc">baca, catat, pahami</span></li>
+          <li><span class="step-num">03</span><span class="step-name">Rekam penjelasan</span><span class="step-desc">1 sampai 2 menit</span></li>
+        </ol>
+      </div>
+
+      <div class="section-head">
+        <h2>Pilih kategori</h2>
+        <span class="section-note" id="section-note-topics"></span>
+      </div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </section>
+
+    <!-- ============ TOPIK ============ -->
+    <section class="screen" id="screen-topic" hidden>
+      <button class="backlink" data-nav="home"><i class="ph ph-arrow-left"></i>Beranda</button>
+      <div class="badge-row"><span class="badge" id="topic-badge"></span></div>
+      <h1 class="topic-title" id="topic-title"></h1>
+      <p class="topic-hint" id="topic-hint"></p>
+
+      <div class="rubric">
+        <h3>Panduan riset</h3>
+        <ul>
+          <li><i class="ph ph-check"></i>Apa itu? Definisikan dengan bahasamu sendiri.</li>
+          <li><i class="ph ph-check"></i>Bagaimana cara kerjanya?</li>
+          <li><i class="ph ph-check"></i>Kenapa penting? Dampaknya apa?</li>
+          <li><i class="ph ph-check"></i>Kasih satu contoh nyata.</li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        <span class="sources-label">Sumber riset, buka di tab baru</span>
+        <div class="source-chips" id="topic-links"></div>
+      </div>
+
+      <div class="topic-actions">
+        <button class="btn btn-primary btn-lg" id="btn-start-timer"><i class="ph ph-timer"></i>Mulai Timer 10 Menit</button>
+        <button class="btn btn-ghost" id="btn-reroll"><i class="ph ph-shuffle"></i>Topik lain</button>
+      </div>
+    </section>
+
+    <!-- ============ FOKUS / TIMER ============ -->
+    <section class="screen" id="screen-focus" hidden>
+      <div class="focus-top">
+        <span class="badge" id="focus-badge"></span>
+        <button class="backlink" id="btn-cancel-session"><i class="ph ph-x"></i>Batalkan</button>
+      </div>
+
+      <div class="timer-wrap">
+        <svg class="timer-ring" viewBox="0 0 280 280" aria-hidden="true">
+          <circle class="ring-track" cx="140" cy="140" r="126"></circle>
+          <circle class="ring-progress" id="ring-progress" cx="140" cy="140" r="126"></circle>
+        </svg>
+        <div class="timer-center">
+          <div class="timer-digits" id="timer-digits">10:00</div>
+          <div class="timer-status" id="timer-status">Riset sekarang: baca, catat, pahami</div>
+        </div>
+      </div>
+
+      <div class="focus-sources">
+        <span class="sources-label">Sumber riset</span>
+        <div class="source-chips" id="focus-links"></div>
+      </div>
+
+      <div class="notes">
+        <label for="focus-notes">Catatan cepat <span>(tersimpan otomatis)</span></label>
+        <textarea id="focus-notes" rows="5" placeholder="Tulis 3 sampai 5 poin utama. Nanti jadi kerangka penjelasanmu."></textarea>
+      </div>
+
+      <div class="focus-actions">
+        <button class="btn btn-ghost" id="btn-pause"><i class="ph ph-pause"></i>Jeda</button>
+        <button class="btn btn-primary btn-lg" id="btn-end-early"><i class="ph ph-video-camera"></i>Selesai, Mulai Rekam</button>
+      </div>
+    </section>
+
+    <!-- ============ REKAM ============ -->
+    <section class="screen" id="screen-record" hidden>
+      <span class="kicker">Sekarang jelaskan topikmu</span>
+      <div class="badge-row"><span class="badge" id="record-badge"></span></div>
+      <h1 class="record-title" id="record-topic"></h1>
+      <p class="record-sub">Pakai kerangka tadi: apa itu, cara kerja, kenapa penting, contoh nyata.</p>
+
+      <div class="rec-stage">
+        <video id="cam-preview" autoplay playsinline muted></video>
+        <div class="rec-error" id="rec-error" hidden>
+          <i class="ph ph-warning-circle"></i>
+          <p id="rec-error-msg"></p>
+          <div class="rec-error-actions">
+            <button class="btn btn-ghost btn-sm" id="btn-cam-retry"><i class="ph ph-arrow-clockwise"></i>Coba lagi</button>
+            <button class="btn btn-ghost btn-sm" id="btn-save-novideo">Simpan tanpa video</button>
+          </div>
+        </div>
+        <div class="rec-hud" id="rec-hud" hidden>
+          <span class="rec-dot"></span><span id="rec-elapsed">0:00</span><span class="rec-max">/ 2:00</span>
+        </div>
+        <div class="rec-progress"><span id="rec-progress-fill"></span></div>
+      </div>
+
+      <div class="rec-controls" id="rec-controls">
+        <button class="btn btn-primary btn-lg" id="btn-record"><i class="ph ph-record"></i>Mulai Merekam</button>
+        <button class="btn btn-light btn-lg" id="btn-stop" hidden><i class="ph ph-stop"></i>Selesai Rekam</button>
+      </div>
+
+      <div class="rec-review" id="rec-review" hidden>
+        <video id="playback" controls playsinline></video>
+        <div class="rec-review-actions">
+          <button class="btn btn-ghost" id="btn-rerecord"><i class="ph ph-arrow-clockwise"></i>Rekam Ulang</button>
+          <button class="btn btn-primary btn-lg" id="btn-save"><i class="ph ph-check"></i>Simpan Sesi</button>
+        </div>
+      </div>
+
+      <p class="rec-note" id="rec-note">Rekaman maksimal 2 menit dan berhenti otomatis. Target: jelaskan minimal 1 menit.</p>
+    </section>
+
+    <!-- ============ SELESAI ============ -->
+    <section class="screen" id="screen-done" hidden>
+      <div class="done-wrap">
+        <i class="ph ph-check-circle done-icon"></i>
+        <h1>Kerja bagus.</h1>
+        <p class="done-meta" id="done-meta"></p>
+        <div class="done-actions">
+          <button class="btn btn-primary btn-lg" id="btn-next-topic"><i class="ph ph-shuffle"></i>Topik Berikutnya</button>
+          <button class="btn btn-ghost" id="btn-download"><i class="ph ph-download-simple"></i>Unduh Video</button>
+          <button class="btn btn-ghost" data-nav="history"><i class="ph ph-clock-counter-clockwise"></i>Lihat Riwayat</button>
+        </div>
+        <p class="done-note">Video tersimpan di Riwayat, secara lokal di browser ini. Tidak ada yang diunggah ke mana pun.</p>
+      </div>
+    </section>
+
+    <!-- ============ RIWAYAT ============ -->
+    <section class="screen" id="screen-history" hidden>
+      <div class="section-head">
+        <h1>Riwayat</h1>
+        <span class="section-note" id="hist-count"></span>
+      </div>
+      <div id="hist-list" class="hist-list"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-brand">notimposible<span class="brand-accent">.</span></span>
+    <span>Tanpa server, tanpa AI. Video dan catatan tersimpan lokal di browser kamu.</span>
+  </footer>
+
+  <div class="flash" id="flash" hidden>
+    <div class="flash-inner">
+      <strong id="flash-title"></strong>
+      <span id="flash-sub"></span>
+    </div>
+  </div>
+
+  <script src="js/topics.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
